@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enhanced Mining Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="panel-container">
+    <div class="panel-header" onclick="togglePanel('blacksmith-panel')">⚒️ Blacksmith</div>
+    <div id="blacksmith-panel" class="shop-panel">
+      <div id="blacksmith-content"></div>
+    </div>
+    
+    <div class="panel-header" onclick="togglePanel('achievements')">🏆 Achievements</div>
+    <div id="achievements" class="shop-panel closed">
+      <div id="achievements-list"></div>
+    </div>
+  </div>
+
+  <div id="game">
+    <div class="game-header">
+      <div class="stat-box">
+        <i class="icon-coins"></i>
+        <span class="stat-value" id="coin-count">0</span>
+      </div>
+      <div class="stat-box">
+        <i class="icon-luck"></i>
+        <span class="stat-value" id="luck-count">1.00</span>
+      </div>
+      <div class="stat-box">
+        <i class="icon-speed"></i>
+        <span class="stat-value" id="speed-count">1.50</span>s
+      </div>
+      <div class="stat-box">
+        <i class="icon-mined"></i>
+        <span class="stat-value" id="mined-count">0</span>
+      </div>
+      <div class="stat-box">
+        <i class="icon-prestige"></i>
+        <span class="stat-value" id="prestige-count">0</span>
+      </div>
+      <div class="time-played">
+        <i class="icon-time"></i>
+        <span id="time-played">0:00</span>
+      </div>
+    </div>
+    
+    <div id="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+    
+    <div id="controls">
+      <button id="mineBtn" onclick="mine()">
+        <i class="icon-mined"></i> MINE
+      </button>
+      <button id="automineBtn" onclick="toggleAutoMine()">
+        <i class="icon-ascend"></i> AutoMine (1000 coins)
+      </button>
+    </div>
+    
+    <div id="ore">Ready to mine!</div>
+    <div id="inventory"></div>
+    
+    <div id="log-container">
+      <h3>⛏️ Mining Log</h3>
+      <div id="log-entries"></div>
+    </div>
+    
+    <div id="challenges">
+      <h3><i class="icon-challenge"></i> Challenges</h3>
+      <div id="challenge-text">Mine 250 ores</div>
+      <div class="challenge-progress">
+        <div class="challenge-progress-bar" id="challenge-bar"></div>
+      </div>
+      <div id="challenge-reward">Reward: 15,000 coins</div>
+      <button class="save-load-btn" onclick="claimChallenge()">Claim Reward</button>
+    </div>
+    
+    <div id="ascension-container">
+      <h3><i class="icon-ascend"></i> Ascend</h3>
+      <p>Cost: <span id="ascension-cost">10,000</span> coins | Bonus: <span id="ascension-bonus">0%</span> per prestige level</p>
+      <button id="ascension-btn" onclick="ascend()">
+        <i class="icon-ascend"></i> Ascend Now
+      </button>
+      <div id="ascension-rewards">
+        <div class="reward-item">+0.1% Luck per prestige</div>
+        <div class="reward-item">+0.01s Speed per prestige</div>
+      </div>
+    </div>
+    
+    <div class="save-load-container">
+      <button class="save-load-btn" onclick="saveGame()">
+        <i class="icon-coins"></i> Save Game
+      </button>
+      <button class="save-load-btn" onclick="loadGame()">
+        <i class="icon-mined"></i> Load Game
+      </button>
+    </div>
+  </div>
+
+  <div class="panel-container">
+    <div class="panel-header" onclick="togglePanel('shop-panel')">🪓 Lumberjack</div>
+    <div id="shop-panel" class="shop-panel">
+      <div id="shop-content"></div>
+    </div>
+
+    <div class="panel-header" onclick="togglePanel('wizard-panel')">🧙 Wizard</div>
+    <div id="wizard-panel" class="shop-panel">
+      <div id="wizard-content"></div>
+    </div>
+  </div>
+
+  <div class="audio-controls">
+    <div class="audio-control">
+      <label for="sound-volume">Sound:</label>
+      <div class="audio-slider" id="sound-slider">
+        <input type="range" id="sound-volume" min="0" max="100" value="50" oninput="updateSoundVolume()">
+        <div class="audio-slider-fill" id="sound-slider-fill"></div>
+      </div>
+      <span id="sound-volume-value">50</span>
+    </div>
+    <div class="audio-control">
+      <label for="music-volume">Music:</label>
+      <div class="audio-slider" id="music-slider">
+        <input type="range" id="music-volume" min="0" max="100" value="50" oninput="updateMusicVolume()">
+        <div class="audio-slider-fill" id="music-slider-fill"></div>
+      </div>
+      <span id="music-volume-value">50</span>
+    </div>
+    <div class="audio-control">
+      <label for="enable-sound">Enable Sound:</label>
+      <input type="checkbox" id="enable-sound" checked onchange="toggleSound()">
+    </div>
+    <div class="audio-control">
+      <label for="enable-music">Enable Music:</label>
+      <input type="checkbox" id="enable-music" checked onchange="toggleMusic()">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
